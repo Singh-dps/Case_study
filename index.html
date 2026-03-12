@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CartSync – Multi-Tab Shopping Cart</title>
+  <meta name="description" content="Real-time multi-tab shopping cart synchronisation powered by localStorage storage events." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">🛒</span>
+        <span class="logo-text">Cart<span class="accent">Sync</span></span>
+      </div>
+      <p class="tagline">Real-time cart sync across every tab</p>
+    </div>
+  </header>
+
+  
+  <div id="sync-banner" class="sync-banner hidden" role="alert" aria-live="polite">
+    <span class="sync-icon">🔄</span>
+    <span>Cart synced from another tab!</span>
+  </div>
+
+  
+  <main class="app-layout">
+
+    <section class="catalog-panel" aria-labelledby="catalog-heading">
+      <h2 id="catalog-heading" class="panel-title">
+        <span class="panel-icon">🏪</span> Product Catalog
+      </h2>
+      <div id="product-grid" class="product-grid">
+      </div>
+    </section>
+
+    
+    <aside class="cart-panel" aria-labelledby="cart-heading">
+      <h2 id="cart-heading" class="panel-title">
+        <span class="panel-icon">🛍️</span> Your Cart
+        <span id="cart-badge" class="cart-badge hidden">0</span>
+      </h2>
+
+      <div id="cart-empty" class="cart-empty">
+        <div class="empty-icon">🛒</div>
+        <p>Your cart is empty.</p>
+        <p class="empty-sub">Add items from the catalog!</p>
+      </div>
+
+      <ul id="cart-list" class="cart-list" aria-label="Cart items">
+        
+      </ul>
+
+      <div id="cart-footer" class="cart-footer hidden">
+        <div class="total-row">
+          <span class="total-label">Total</span>
+          <span id="cart-total" class="total-amount">$0.00</span>
+        </div>
+        <button id="clear-cart-btn" class="btn btn-danger" aria-label="Clear entire cart">
+          🗑️ Clear Cart
+        </button>
+      </div>
+    </aside>
+
+  </main>
+
+  
+  <footer class="site-footer">
+    <p>Open this page in multiple tabs — changes sync instantly via <code>localStorage</code> storage events.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
